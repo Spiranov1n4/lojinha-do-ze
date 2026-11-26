@@ -1,0 +1,13 @@
+# Sistema operacional e arquivos temporários
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.zip
+
+# Editores
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

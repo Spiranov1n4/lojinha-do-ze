@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologia de Vendas e Gestão para Lojas Locais</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Folhas de Estilo Locais Separadas (CSS Puro) -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/receipt.css">
+</head>
+<body class="font-sans min-h-screen select-none">
+
+    <!-- ========================================================================== -->
+    <!-- TELA DE ABERTURA COMERCIAL (APRESENTAÇÃO, PLANOS, QUEM SOMOS E CADASTRO)   -->
+    <!-- ========================================================================== -->
+    <div id="landing-screen" class="min-h-screen flex flex-col justify-between no-print">
+
+        <!-- BARRA SUPERIOR SUAVE -->
+        <header class="bg-slate-700 text-slate-100 shadow-xs sticky top-0 z-50 w-full border-b border-slate-600">
+            <div class="w-full px-6 lg:px-10 py-4 flex flex-wrap justify-between items-center gap-4">
+                
+                <!-- PARTE SUPERIOR ESQUERDA: TÍTULO -->
+                <div id="brand-logo-nav" class="cursor-pointer">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100 leading-snug">
+                        Tecnologia de Vendas e Gestão para Lojas Locais
+                    </h1>
+                </div>
+
+                <!-- CENTRO: NAVEGAÇÃO ENTRE PÁGINAS SEPARADAS -->
+                <nav class="flex items-center gap-1.5 bg-slate-800/60 p-1.5 rounded-lg border border-slate-600">
+                    <button type="button" id="nav-objetivo"
+                            class="px-4 py-2 rounded-md text-xs font-semibold transition bg-slate-600 text-white">
+                        Objetivo e Metas
+                    </button>
+                    <button type="button" id="nav-mensalidades"
+                            class="px-4 py-2 rounded-md text-xs font-semibold transition text-slate-300 hover:text-white hover:bg-slate-700">
+                        Mensalidades
+                    </button>
+                    <button type="button" id="nav-quem-somos"
+                            class="px-4 py-2 rounded-md text-xs font-semibold transition text-slate-300 hover:text-white hover:bg-slate-700">
+                        Quem Somos e Contatos
+                    </button>
+                </nav>
+
+                <!-- DIREITA: ABA SUPERIOR LATERAL (STATUS DO CLIENTE) -->
+                <div class="flex items-center gap-2 bg-slate-800/60 p-1.5 rounded-lg border border-slate-600">
+                    <button type="button" id="nav-cadastro"
+                            class="px-4 py-2 rounded-md text-xs font-semibold transition bg-teal-700 hover:bg-teal-600 text-slate-100">
+                        Ainda não sou Cliente
+                    </button>
+                    <button type="button" id="nav-cliente"
+                            class="px-4 py-2 rounded-md text-xs font-semibold transition bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-500">
+                        Já sou Cliente
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL DA ABERTURA -->
+        <main class="w-full px-6 lg:px-10 py-8 flex-1 flex flex-col justify-center">
+
+            <!-- PÁGINA 1: OBJETIVO E METAS -->
+            <section id="page-objetivo" class="fade-in w-full space-y-6">
+                <div class="bg-slate-50 rounded-xl p-8 border border-slate-200 shadow-xs">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Propósito do Sistema
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">
+                            Organização, Rapidez e Segurança
+                        </h2>
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-3xl">
+                            Transforme a gestão da sua loja e proteja o seu faturamento: elimine filas no balcão, evite erros de troco ou descontos indevidos e acompanhe cada venda e estoque em tempo real. Uma solução completa, fácil de operar e pronta para dar tranquilidade ao proprietário e impulsionar o crescimento do seu comércio.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-3">
+                            <button type="button" id="btn-hero-mensalidades" class="bg-slate-700 hover:bg-slate-800 text-slate-100 font-semibold px-5 py-2.5 rounded-lg text-xs transition">
+                                Ver Valores de Mensalidade
+                            </button>
+                            <button type="button" id="btn-hero-cadastro" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-lg text-xs transition">
+                                Solicitar Contratação
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Metas Principais -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 border-t-4 border-t-slate-500">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Meta 01</span>
+                        <h3 class="text-sm font-bold text-slate-800 mt-1 mb-2">Agilidade no Atendimento</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Localização imediata de produtos por código, EAN ou nome, geração automática de QR Code PIX, cálculo exato de troco e impressão térmica 80mm.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 border-t-4 border-t-teal-600">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Meta 02</span>
+                        <h3 class="text-sm font-bold text-slate-800 mt-1 mb-2">Segurança no Caixa</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Identificação de operadores por PIN individual, bloqueio para descontos acima de 10% sem autorização gerencial e registro obrigatório de cancelamentos.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 border-t-4 border-t-slate-500">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Meta 03</span>
+                        <h3 class="text-sm font-bold text-slate-800 mt-1 mb-2">Gestão e Fechamento Automático</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Acompanhamento de vendas do dia, acumulado mensal, ticket médio e desempenho por funcionário, com zeramento diário automático às 24 horas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 2: MENSALIDADES -->
+            <section id="page-mensalidades" class="hidden fade-in w-full space-y-6">
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Planos Comerciais
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-800 mt-1">
+                            Valores de Mensalidade
+                        </h2>
+                        <p class="text-xs text-slate-700 font-medium mt-1">
+                            Todos os planos incluem 100% dos recursos e suporte do sistema. <strong>A única diferença entre os planos é a quantidade de máquinas (caixas) que a contratação irá atender.</strong>
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-slate-200/80 p-1 rounded-lg border border-slate-300 shrink-0">
+                        <button type="button" id="btn-ciclo-mensal" class="px-4 py-1.5 rounded-md text-xs font-semibold bg-slate-700 text-white transition">
+                            Mensal
+                        </button>
+                        <button type="button" id="btn-ciclo-anual" class="px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                            Anual (20% de desconto)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cards de Planos Renderizados Dinamicamente a partir de APP_CONFIG -->
+                <div id="plans-cards-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <!-- Preenchido dinamicamente via LandingModule.renderPlans() -->
+                </div>
+            </section>
+
+            <!-- PÁGINA 3: QUEM SOMOS E CONTATOS -->
+            <section id="page-quem-somos" class="hidden fade-in w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <div class="lg:col-span-7 bg-slate-50 p-8 rounded-xl border border-slate-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                Sobre a Empresa
+                            </span>
+                            <h2 class="text-2xl font-bold text-slate-800 leading-snug">
+                                Quem Nós Somos
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Somos uma equipe especializada em tecnologia de gestão prática para o varejo local. Desenvolvemos este sistema após observar que muitos lojistas precisavam escolher entre softwares caros e difíceis de usar ou anotações manuais sujeitas a falhas e prejuízos.
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Nosso foco é oferecer uma ferramenta direta, com cores suaves que não cansam a vista do operador de caixa, aliando a facilidade das planilhas Google com controles rigorosos de segurança para o proprietário.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+                                <div class="p-4 rounded-lg bg-white border border-slate-200">
+                                    <h4 class="text-xs font-bold text-slate-800">Simplicidade</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Telas limpas e diretas, sem menus confusos para o funcionário.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-white border border-slate-200">
+                                    <h4 class="text-xs font-bold text-slate-800">Estabilidade</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Funciona em qualquer computador e mantém cache local de segurança.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-white border border-slate-200">
+                                    <h4 class="text-xs font-bold text-slate-800">Transparência</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Planos claros, sem custos ocultos e suporte direto ao lojista.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+                            <span>Soluções para Comércio e Varejo Local</span>
+                            <button type="button" id="btn-quem-somos-cadastro" class="text-teal-700 font-semibold hover:underline">
+                                Ir para Cadastro da Empresa →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-50 p-8 rounded-xl border border-slate-200 flex flex-col justify-between space-y-6">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                Atendimento ao Lojista
+                            </span>
+                            <h3 class="text-xl font-bold text-slate-800 mt-1">Contatos</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Entre em contato para tirar dúvidas comerciais, solicitar demonstração ou suporte na implantação:
+                            </p>
+
+                            <div class="space-y-3 mt-5">
+                                <div class="p-4 rounded-lg bg-white border border-slate-200 flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">WhatsApp Comercial</p>
+                                        <p class="text-[11px] text-slate-500">Atendimento rápido e implantação</p>
+                                    </div>
+                                    <a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-teal-700 hover:underline">
+                                        (11) 99999-0000
+                                    </a>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-white border border-slate-200 flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">Telefone / Suporte Técnico</p>
+                                        <p class="text-[11px] text-slate-500">Segunda a Sábado, das 08h às 20h</p>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-800">
+                                        0800 123 4567
+                                    </span>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-white border border-slate-200 flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">E-mail de Atendimento</p>
+                                        <p class="text-[11px] text-slate-500">Orçamentos e dúvidas gerais</p>
+                                    </div>
+                                    <span class="text-xs font-mono font-semibold text-slate-700">
+                                        contato@sistemapdvlocal.com.br
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 text-xs text-slate-500 flex justify-between">
+                            <span>Horário Comercial: 08h às 20h</span>
+                            <span>Atendimento Nacional</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 4: AINDA NÃO SOU CLIENTE (PAINEL DE CADASTRO) -->
+            <section id="page-cadastro" class="hidden fade-in w-full">
+                <div class="max-w-5xl mx-auto bg-slate-50 rounded-xl border border-slate-200 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <div class="lg:col-span-5 bg-slate-700 text-slate-100 p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                                Contratação e Implantação
+                            </span>
+                            <h2 class="text-xl font-bold leading-snug">
+                                Painel de Cadastro da Empresa
+                            </h2>
+                            <p class="text-xs text-slate-200 leading-relaxed">
+                                Preencha os dados cadastrais da sua empresa ao lado para iniciar a contratação e configuração do seu ambiente de vendas.
+                            </p>
+
+                            <div class="bg-slate-800/90 border border-slate-600 p-4 rounded-lg space-y-2">
+                                <p class="text-xs font-bold text-teal-300 uppercase tracking-wide">Informação Importante</p>
+                                <p class="text-xs text-slate-100 leading-relaxed font-medium">
+                                    Tudo será feito mediante assinatura de contrato e o sistema será liberado em até 48 horas.
+                                </p>
+                            </div>
+
+                            <div class="pt-1 space-y-2 text-xs text-slate-200">
+                                <p>• Validação cadastral e envio do contrato comercial</p>
+                                <p>• Liberação completa do sistema em até 48 horas</p>
+                                <p>• Suporte acompanhado na implantação</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-4 border-t border-slate-600 text-xs">
+                            <div class="bg-slate-600/60 p-3.5 rounded-lg border border-slate-500">
+                                <p class="text-slate-200 leading-relaxed">
+                                    Caso necessite de ajuda,
+                                    <a href="https://wa.me/5511999990000?text=Ol%C3%A1,%20preciso%20de%20ajuda%20com%20o%20cadastro%20do%20sistema."
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="text-teal-300 font-bold underline hover:text-teal-200">
+                                        clique neste link para ser direcionado para nosso especialista via WhatsApp
+                                    </a>.
+                                </p>
+                            </div>
+
+                            <button type="button" id="btn-cadastro-voltar-planos" class="text-slate-200 hover:underline font-medium block">
+                                ← Voltar para a tabela de mensalidades
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-8 bg-white">
+                        <form id="form-cadastro-auto" class="space-y-4">
+                            <div class="border-b border-slate-100 pb-3">
+                                <h3 class="text-base font-bold text-slate-800">Cadastro da Empresa</h3>
+                                <p class="text-xs text-slate-500">Tudo será feito mediante assinatura de contrato e o sistema será liberado em até 48 horas.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="cad-cnpj" class="block text-xs font-semibold text-slate-600 mb-1">CNPJ *</label>
+                                    <input type="text" id="cad-cnpj" required placeholder="00.000.000/0001-00"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cad-loja" class="block text-xs font-semibold text-slate-600 mb-1">Nome da Empresa *</label>
+                                    <input type="text" id="cad-loja" required placeholder="Ex: Lojinha do Zé Ltda"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="cad-responsavel" class="block text-xs font-semibold text-slate-600 mb-1">Nome do Responsável *</label>
+                                    <input type="text" id="cad-responsavel" required placeholder="Nome completo do responsável"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cad-telefone" class="block text-xs font-semibold text-slate-600 mb-1">Número de Telefone *</label>
+                                    <input type="tel" id="cad-telefone" required placeholder="(11) 99999-9999"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="cad-email" class="block text-xs font-semibold text-slate-600 mb-1">E-mail *</label>
+                                    <input type="email" id="cad-email" required placeholder="contato@suaempresa.com.br"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cad-plano" class="block text-xs font-semibold text-slate-600 mb-1">Plano Escolhido</label>
+                                    <select id="cad-plano" class="w-full p-2.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 bg-slate-50">
+                                        <option value="Plano Básico (1 Máquina) - R$ 69,90/mês">Plano Básico (1 Máquina) — R$ 69,90/mês</option>
+                                        <option value="Plano Médio (Até 3 Máquinas) - R$ 119,90/mês" selected>Plano Médio (Até 3 Máquinas) — R$ 119,90/mês</option>
+                                        <option value="Plano Família Multi-Unidade (Ilimitado) - R$ 189,90/mês">Plano Família Multi-Unidade (Ilimitado) — R$ 189,90/mês</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="cad-senha" class="block text-xs font-semibold text-slate-600 mb-1">Senha *</label>
+                                    <input type="password" id="cad-senha" required placeholder="Crie sua senha de acesso"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cad-repetir-senha" class="block text-xs font-semibold text-slate-600 mb-1">Repita sua Senha *</label>
+                                    <input type="password" id="cad-repetir-senha" required placeholder="Digite a senha novamente"
+                                           class="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none">
+                                </div>
+                            </div>
+
+                            <p id="erro-cadastro-senha" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-lg">
+                                As senhas informadas não coincidem. Por favor, verifique e tente novamente.
+                            </p>
+
+                            <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-3 rounded-lg transition text-xs">
+                                Enviar Cadastro para Contratação
+                            </button>
+
+                            <div class="pt-2 text-center border-t border-slate-100">
+                                <p class="text-xs text-slate-600">
+                                    Caso necessite de ajuda,
+                                    <a href="https://wa.me/5511999990000?text=Ol%C3%A1,%20preciso%20de%20ajuda%20com%20o%20cadastro%20do%20sistema."
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="text-teal-700 font-bold underline hover:text-teal-800">
+                                        clique neste link para ser direcionado para nosso especialista via WhatsApp
+                                    </a>.
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Carregamento -->
+                        <div id="box-carregando" class="hidden py-12 text-center space-y-2">
+                            <p class="text-sm font-bold text-slate-700">Registrando os dados da sua empresa...</p>
+                            <p class="text-xs text-slate-500">Aguarde um instante.</p>
+                        </div>
+
+                        <!-- Sucesso -->
+                        <div id="box-sucesso" class="hidden space-y-4 py-2">
+                            <div class="bg-teal-50 border border-teal-200 p-4 rounded-lg text-xs text-teal-900 space-y-1">
+                                <p class="font-bold text-sm">Solicitação encaminhada para WhatsApp e E-mail!</p>
+                                <p>Empresa <strong id="res-loja"></strong> (<span id="res-cnpj"></span>) registrada no <strong id="res-plano"></strong>.</p>
+                                <p class="font-semibold pt-1">
+                                    Tudo será feito mediante assinatura de contrato e o sistema será liberado em até 48 horas.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-1.5">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Responsável:</span>
+                                    <strong id="res-responsavel" class="text-slate-800"></strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Telefone:</span>
+                                    <strong id="res-telefone" class="text-slate-800"></strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">E-mail Cadastrado:</span>
+                                    <strong id="res-email" class="text-slate-800"></strong>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a id="btn-enviar-whatsapp-direto" href="#" target="_blank" rel="noopener noreferrer"
+                                   class="block text-center bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 px-4 rounded-lg text-xs transition">
+                                    Encaminhar Dados via WhatsApp
+                                </a>
+                                <a id="btn-enviar-email-direto" href="#"
+                                   class="block text-center bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-lg text-xs transition">
+                                    Encaminhar Dados por E-mail
+                                </a>
+                            </div>
+
+                            <div class="p-3.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-700 text-center">
+                                Caso necessite de ajuda,
+                                <a href="https://wa.me/5511999990000?text=Ol%C3%A1,%20acabei%20de%20preencher%20o%20cadastro%20e%20gostaria%20de%20falar%20com%20o%20especialista."
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="text-teal-700 font-bold underline hover:text-teal-800">
+                                    clique neste link para ser direcionado para nosso especialista via WhatsApp
+                                </a>.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PÁGINA 5: JÁ SOU CLIENTE -->
+            <section id="page-cliente" class="hidden fade-in w-full">
+                <div class="max-w-md mx-auto bg-white p-8 rounded-xl border border-slate-200 shadow-xs text-center space-y-5">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Área do Cliente
+                        </span>
+                        <h2 class="text-xl font-bold text-slate-800 mt-1">Acesso ao Sistema</h2>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Acesse o terminal de vendas ou o painel administrativo com suas credenciais.
+                        </p>
+                    </div>
+
+                    <button type="button" id="btn-entrar-tela-login" class="block w-full bg-slate-700 hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-lg text-xs transition">
+                        Entrar na Tela de Login
+                    </button>
+
+                    <div class="pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                        <span>Ainda não possui conta?</span>
+                        <button type="button" id="btn-cliente-ir-cadastro" class="text-teal-700 font-semibold hover:underline">
+                            Cadastrar minha empresa →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RODAPÉ DISCRETO -->
+        <footer class="bg-slate-200/70 border-t border-slate-300/80 px-6 lg:px-10 py-3.5 flex flex-wrap justify-between items-center text-xs text-slate-500 w-full">
+            <span>Tecnologia de Vendas e Gestão para Lojas Locais</span>
+            <div class="flex gap-4">
+                <button type="button" id="footer-nav-objetivo" class="hover:text-slate-700">Objetivo e Metas</button>
+                <span>•</span>
+                <button type="button" id="footer-nav-mensalidades" class="hover:text-slate-700">Mensalidades</button>
+                <span>•</span>
+                <button type="button" id="footer-nav-quem-somos" class="hover:text-slate-700">Quem Somos e Contatos</button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen" class="hidden flex items-center justify-center min-h-screen p-4 no-print">
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 w-full max-w-md">
+            <div class="text-center mb-6">
+                <h2 class="text-xl font-bold text-slate-800">Acesso ao Sistema</h2>
+                <p class="text-xs text-slate-500 mt-1">Informe suas credenciais para continuar</p>
+            </div>
+           
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-xs font-semibold text-slate-600 mb-1">E-mail de Acesso</label>
+                    <input type="email" id="email" required placeholder="Ex: funcionario@empresa.com.br" autocomplete="username"
+                           class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-slate-400 focus:outline-none transition">
+                </div>
+                <div>
+                    <label for="password" class="block text-xs font-semibold text-slate-600 mb-1">Senha</label>
+                    <input type="password" id="password" required placeholder="Digite sua senha" autocomplete="current-password"
+                           class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-slate-400 focus:outline-none transition">
+                </div>
+                <button type="submit" class="w-full bg-slate-700 text-white p-2.5 rounded-lg hover:bg-slate-800 font-medium text-sm transition shadow-sm">
+                    Entrar no Sistema
+                </button>
+            </form>
+           
+            <div id="login-error" class="mt-4 text-rose-600 text-xs text-center hidden font-medium bg-rose-50 p-2 rounded border border-rose-200">
+                E-mail ou senha incorretos!
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+                <button type="button" id="btn-voltar-abertura" class="text-xs text-slate-500 hover:text-slate-800 font-medium">
+                    ← Voltar para a Página de Abertura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA PRINCIPAL / DASHBOARD -->
+    <div id="app-screen" class="hidden">
+        <!-- BARRA SUPERIOR (NAVBAR SUAVE) -->
+        <nav class="bg-slate-800 text-slate-200 p-3.5 flex justify-between items-center shadow-sm no-print">
+            <div class="flex items-center space-x-3">
+                <span class="text-base font-bold flex items-center gap-2">Tecnologia de Vendas e Gestão para Lojas Locais</span>
+                <span id="Hour-badge" class="bg-slate-700 text-slate-300 text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-semibold"></span>
+                <span id="Date-badge" class="bg-slate-700 text-slate-300 text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-semibold"></span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="user-email" class="text-xs text-slate-300 font-medium"></span>
+                <button type="button" id="btn-logout" class="bg-slate-700 hover:bg-rose-700 text-slate-200 px-3 py-1 rounded text-xs transition border border-slate-600">
+                    <i class="fas fa-sign-out-alt mr-1"></i>Sair
+                </button>
+            </div>
+        </nav>
+
+        <div class="p-5 max-w-7xl mx-auto">
+           
+            <!-- ========================================== -->
+            <!-- PAINEL EXCLUSIVO DO ADMINISTRADOR -->
+            <!-- ========================================== -->
+            <div id="admin-view" class="hidden space-y-5">
+                <div class="flex flex-wrap justify-between items-center border-b border-slate-200 pb-3 gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Painel de Gestão e Segurança do Sistema</h2>
+                        <p class="text-xs text-slate-500">Relatórios de vendas, auditoria antifraude e controle de colaboradores</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1" title="As vendas do dia zeram sozinhas todos os dias à meia-noite (00:00)">
+                            <i class="fas fa-clock text-slate-500"></i> Zeramento Automático às 00:00
+                        </span>
+                        <span id="integrity-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                            <i class="fas fa-shield-alt"></i> Verificando...
+                        </span>
+                        <button type="button" id="btn-export-excel" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-sm flex items-center gap-1.5">
+                            <i class="fas fa-file-excel"></i> Exportar para Excel (.CSV)
+                        </button>
+                        <button type="button" id="btn-export-gsheets" class="bg-teal-700 hover:bg-teal-800 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-sm flex items-center gap-1.5">
+                            <i class="fas fa-table"></i> Abrir no Google Planilhas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MÉTRICAS DIÁRIAS E MENSAIS -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-slate-600">
+                        <p class="text-slate-500 text-xs font-medium">Vendas Líquidas de Hoje</p>
+                        <p class="text-xl font-bold text-slate-800 mt-1" id="admin-vendas-hoje">R$ 0,00</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                        <p class="text-slate-500 text-xs font-medium">Vendas Líquidas no Mês</p>
+                        <p class="text-xl font-bold text-slate-800 mt-1" id="admin-vendas-mes">R$ 0,00</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-amber-600">
+                        <p class="text-slate-500 text-xs font-medium">Atendimentos no Mês</p>
+                        <p class="text-xl font-bold text-slate-800 mt-1" id="admin-qtd-mes">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-600">
+                        <p class="text-slate-500 text-xs font-medium">Ticket Médio Mensal</p>
+                        <p class="text-xl font-bold text-slate-800 mt-1" id="admin-ticket-mes">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <!-- RESUMO POR FORMA DE PAGAMENTO -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div class="text-center border-r border-slate-100 pr-2">
+                        <p class="text-[11px] text-slate-500 font-medium"><i class="fas fa-qrcode text-slate-400"></i> PIX no Mês</p>
+                        <p class="text-base font-bold text-slate-700 mt-0.5" id="pay-summary-pix">R$ 0,00</p>
+                    </div>
+                    <div class="text-center border-r border-slate-100 pr-2">
+                        <p class="text-[11px] text-slate-500 font-medium"><i class="fas fa-money-bill-wave text-emerald-600"></i> Dinheiro no Mês</p>
+                        <p class="text-base font-bold text-slate-700 mt-0.5" id="pay-summary-dinheiro">R$ 0,00</p>
+                    </div>
+                    <div class="text-center border-r border-slate-100 pr-2">
+                        <p class="text-[11px] text-slate-500 font-medium"><i class="fas fa-credit-card text-indigo-500"></i> Débito no Mês</p>
+                        <p class="text-base font-bold text-slate-700 mt-0.5" id="pay-summary-debito">R$ 0,00</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[11px] text-slate-500 font-medium"><i class="fas fa-credit-card text-slate-600"></i> Crédito no Mês</p>
+                        <p class="text-base font-bold text-slate-700 mt-0.5" id="pay-summary-credito">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <!-- CONFIGURAÇÕES RÁPIDAS DA LOJA (PLANILHA GOOGLE E CHAVE PIX) -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap justify-between items-center mb-3 pb-2 border-b border-slate-100 gap-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-sliders-h text-slate-500"></i> Configurações Rápidas da Loja (Google Planilhas e Chave PIX)
+                        </h3>
+                        <span class="text-[11px] text-slate-500 font-medium">Altere a planilha de produtos e chave PIX em tempo real sem editar código</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="setting-sheet-id" class="block text-[11px] font-semibold text-slate-600 mb-1">ID ou Link do Google Planilhas (Catálogo)</label>
+                            <input type="text" id="setting-sheet-id" placeholder="Ex: 1r-Mv2-kXh-CjF_K-t..."
+                                   class="w-full p-2 border border-slate-300 rounded bg-slate-50 focus:bg-white text-xs text-slate-800 font-mono">
+                            <p class="text-[10px] text-slate-400 mt-1">Cole o link completo da sua planilha ou apenas o ID</p>
+                        </div>
+                        <div>
+                            <label for="setting-pix-key" class="block text-[11px] font-semibold text-slate-600 mb-1">Chave PIX da Loja (Para Recebimentos)</label>
+                            <input type="text" id="setting-pix-key" placeholder="Ex: 11999998888 ou financeiro@loja.com"
+                                   class="w-full p-2 border border-slate-300 rounded bg-slate-50 focus:bg-white text-xs text-slate-800 font-mono">
+                            <p class="text-[10px] text-slate-400 mt-1">Chave usada na geração do QR Code e cópia rápida do caixa</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-100">
+                        <button type="button" id="btn-sync-now" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded text-xs font-medium transition flex items-center gap-1">
+                            <i class="fas fa-sync-alt"></i> Sincronizar Agora
+                        </button>
+                        <button type="button" id="btn-save-quick-settings" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-1.5 rounded text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                            <i class="fas fa-save"></i> Salvar Configurações
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GESTÃO DE OPERADORES, E-MAILS E SENHAS DOS FUNCIONÁRIOS (EXCLUSIVO ADM) -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap justify-between items-center mb-3 pb-2 border-b border-slate-100 gap-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-users text-slate-500"></i> Cadastro de Funcionários, E-mails e Controle de Senhas
+                        </h3>
+                        <span class="text-[11px] text-slate-500 font-medium">Apenas o Administrador pode adicionar e-mails e visualizar/editar senhas dos funcionários</span>
+                    </div>
+
+                    <!-- Controle e Adição de E-mails de Login para Funcionários -->
+                    <div class="bg-slate-100 border border-slate-200 p-4 rounded-lg mb-4 space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">E-mails Autorizados para Login de Funcionários</h4>
+                                <p class="text-[11px] text-slate-500">Adicione quantos e-mails de acesso precisar para a equipe entrar na tela de vendas</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="email" id="new-emp-login-email" placeholder="Novo e-mail (ex: caixa2@loja.com)"
+                                       class="p-1.5 px-2.5 border border-slate-300 rounded bg-white text-xs text-slate-800 w-56">
+                                <input type="text" id="new-emp-login-pass" placeholder="Senha deste e-mail"
+                                       class="p-1.5 px-2.5 border border-slate-300 rounded bg-white text-xs font-bold text-slate-800 w-36">
+                                <button type="button" id="btn-add-emp-email" class="bg-teal-700 hover:bg-teal-800 text-white px-3 py-1.5 rounded text-xs font-semibold transition">
+                                    + Adicionar E-mail
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="employee-emails-list-container" class="space-y-1.5">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-lg mb-4 border border-slate-200 flex flex-wrap gap-3 items-end">
+                        <div>
+                            <label for="new-op-code" class="block text-[11px] font-semibold text-slate-600 mb-1">Cód. Operador</label>
+                            <input type="number" id="new-op-code" placeholder="Ex: 6" class="w-24 p-2 border border-slate-300 rounded bg-white text-xs font-bold text-slate-800">
+                        </div>
+                        <div class="flex-1 min-w-[160px]">
+                            <label for="new-op-name" class="block text-[11px] font-semibold text-slate-600 mb-1">Nome do Funcionário</label>
+                            <input type="text" id="new-op-name" placeholder="Ex: Marcos Silva" class="w-full p-2 border border-slate-300 rounded bg-white text-xs text-slate-800">
+                        </div>
+                        <div class="flex-1 min-w-[180px]">
+                            <label for="new-op-email" class="block text-[11px] font-semibold text-slate-600 mb-1">E-mail do Funcionário</label>
+                            <input type="email" id="new-op-email" placeholder="Ex: marcos@empresa.com.br" class="w-full p-2 border border-slate-300 rounded bg-white text-xs text-slate-800">
+                        </div>
+                        <div>
+                            <label for="new-op-pin" class="block text-[11px] font-semibold text-slate-600 mb-1">Senha / PIN do Funcionário</label>
+                            <input type="text" id="new-op-pin" maxlength="10" placeholder="Ex: 6666" class="w-36 p-2 border border-slate-300 rounded bg-white text-xs font-bold text-slate-800">
+                        </div>
+                        <button type="button" id="btn-add-operator" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded text-xs font-medium transition flex items-center gap-1">
+                            <i class="fas fa-user-plus"></i> (+) Adicionar
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Código</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Funcionário</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">E-mail de Acesso</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Senha / PIN de Acesso</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Vendas no Mês</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Vendas Histórico</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600">Atendimentos</th>
+                                    <th class="p-2.5 text-xs font-semibold text-slate-600 text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="operators-admin-table">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- HISTÓRICO DE TRANSAÇÕES E ESTORNOS -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
+                        <i class="fas fa-receipt text-slate-500"></i> Histórico Recente de Transações (Reimpressão e Estorno)
+                    </h3>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Data / Hora</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Operador</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Forma Pagto</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Total Venda</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600 text-center">Integridade</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600 text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-sales-table">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TRILHA DE AUDITORIA E SEGURANÇA (CANCELAMENTOS, DESCONTOS, ACESSOS) -->
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
+                        <i class="fas fa-user-shield text-rose-600"></i> Trilha de Auditoria e Eventos de Segurança (Cancelamentos / Alertas)
+                    </h3>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Data / Hora</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Evento</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Operador</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Detalhes / Justificativa</th>
+                                    <th class="p-2 text-xs font-semibold text-slate-600">Terminal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="security-audit-table">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TELA DE VENDAS (EXCLUSIVA PARA FUNCIONÁRIO) -->
+            <!-- ========================================== -->
+            <div id="vendas-view" class="hidden max-w-6xl mx-auto space-y-5 py-2">
+               
+                <!-- CAIXA EXTERNA DE SELEÇÃO DO FUNCIONÁRIO + CAMPO DE SENHA AUTOMÁTICO LOGO NA FRENTE -->
+                <div class="w-full flex justify-center">
+                    <div class="bg-white border border-slate-300 shadow-xs px-5 py-2.5 rounded-xl inline-flex flex-wrap items-center justify-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <label for="active-operator-select" class="font-bold text-slate-700 text-xs">Funcionário:</label>
+                            <select id="active-operator-select"
+                                    class="py-1.5 px-3 border border-slate-300 rounded-lg font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none text-xs text-center min-w-[155px]">
+                                <!-- Preenchido via JS -->
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <label for="operator-inline-pin" class="font-semibold text-slate-600 text-xs">Senha:</label>
+                            <input type="password" id="operator-inline-pin"
+                                   placeholder="Digite a senha..."
+                                   class="w-36 py-1.5 px-2.5 border border-slate-300 rounded-lg bg-slate-50 focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none text-xs text-center font-bold text-slate-800 transition">
+                        </div>
+
+                        <span id="operator-auth-status" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">
+                            Selecione o funcionário
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BLOCO CENTRAL DIVIDIDO: ESQUERDA (PESQUISA E PRODUTOS) + DIREITA (CARRINHO DE ATENDIMENTO) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+                    <!-- ESQUERDA: PESQUISA + TABELA DE PRODUTOS CENTRALIZADA -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center flex flex-col justify-between">
+                        <div>
+                            <!-- BUSCA DE PRODUTOS (POR NOME, CÓDIGO OU LEITOR DE CÓDIGO DE BARRAS) -->
+                            <div class="mb-4 max-w-lg mx-auto text-center">
+                                <label for="search-input" class="block text-xs font-bold text-slate-700 mb-1.5 text-center">
+                                    Pesquisar Produto (Nome, Código ou Leitor de Código de Barras)
+                                </label>
+                                <input type="text" id="search-input"
+                                       placeholder="Passe o leitor de código de barras ou digite o código / nome do produto..."
+                                       class="w-full p-2.5 border border-slate-300 rounded-lg bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-400 focus:outline-none text-xs sm:text-sm text-slate-800 text-center transition">
+                            </div>
+
+                            <!-- TABELA DE PRODUTOS CENTRALIZADA (SEM CÓDIGO VISÍVEL) -->
+                            <div class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-lg">
+                                <table class="w-full text-center border-collapse">
+                                    <thead class="sticky top-0 bg-slate-100 border-b border-slate-200">
+                                        <tr>
+                                            <th class="p-2.5 text-xs font-semibold text-slate-600 text-center">Produto</th>
+                                            <th class="p-2.5 text-xs font-semibold text-slate-600 text-center">Características</th>
+                                            <th class="p-2.5 text-xs font-semibold text-slate-600 text-center">Preço</th>
+                                            <th class="p-2.5 text-xs font-semibold text-slate-600 text-center">Ação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body" class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td colspan="4" class="p-4 text-center text-slate-400 text-xs">Carregando catálogo automaticamente...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LADO DIREITO: CARRINHO DE ATENDIMENTO -->
+                    <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between text-center">
+                        <div>
+                            <h2 class="text-sm font-bold mb-3 text-slate-800 flex items-center justify-center gap-2 border-b border-slate-100 pb-2 text-center">
+                                Carrinho de Atendimento
+                            </h2>
+                           
+                            <div id="cart-items" class="space-y-2.5 max-h-80 overflow-y-auto mb-3 pr-1">
+                                <p class="text-slate-400 text-center py-6 text-xs">Nenhum produto selecionado.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-3 text-center">
+                            <div class="flex justify-between text-xs mb-1 text-slate-600">
+                                <span>Subtotal:</span>
+                                <span id="subtotal-val" class="font-bold text-slate-900 text-sm">R$ 0,00</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mb-3 text-center">* Descontos acima de 10% exigem PIN de Supervisor.</p>
+
+                            <button type="button" id="btn-open-checkout" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-lg transition shadow-sm flex items-center justify-center gap-2 text-sm">
+                                IR PARA PAGAMENTO
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHECKOUT / PAGAMENTO COM ABA DE DESCONTO -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 hidden z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl shadow-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto flex flex-col border border-slate-200">
+           
+            <div class="bg-slate-800 text-white p-3.5 flex justify-between items-center rounded-t-xl">
+                <h3 class="text-sm font-bold flex items-center gap-2"><i class="fas fa-file-invoice-dollar text-slate-300"></i> Finalizar Venda &amp; Recebimento</h3>
+                <span class="text-xs bg-slate-700 px-2.5 py-0.5 rounded text-slate-300">Operador: <strong id="checkout-operator-display">-</strong></span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="border-r border-slate-100 pr-0 md:pr-5 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-700 mb-2 border-b border-slate-100 pb-1"><i class="fas fa-list text-slate-400"></i> Itens &amp; Desconto por Item</h4>
+                        <div id="checkout-products-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 mb-3"></div>
+
+                        <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 mb-3">
+                            <label for="checkout-discount-input" class="block text-[11px] font-bold text-amber-900 mb-1"><i class="fas fa-tag text-amber-600 mr-1"></i> Desconto Geral no Pedido (%)</label>
+                            <div class="flex gap-2 items-center">
+                                <input type="number" id="checkout-discount-input" value="0" min="0" max="100"
+                                       class="w-20 p-1.5 border border-amber-300 rounded text-center font-bold text-sm bg-white text-slate-800">
+                                <span class="text-xs text-amber-800">% (Máx. livre: 10%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1 text-xs">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal Bruto:</span>
+                            <span id="checkout-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-rose-600 font-medium">
+                            <span>Desconto Total:</span>
+                            <span id="checkout-discount">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-base text-slate-800 pt-1.5 border-t border-slate-200">
+                            <span>Total Final:</span>
+                            <span id="checkout-total" class="text-emerald-700">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-xs text-slate-700 mb-2 border-b border-slate-100 pb-1"><i class="fas fa-credit-card text-slate-400"></i> Forma de Pagamento</h4>
+                   
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <button type="button" id="btn-pay-pix" class="p-2.5 border rounded-lg font-semibold text-xs flex flex-col items-center justify-center transition border-slate-300 bg-slate-100 text-slate-700">
+                            <i class="fas fa-qrcode text-base mb-1"></i> PIX
+                        </button>
+                        <button type="button" id="btn-pay-dinheiro" class="p-2.5 border rounded-lg font-semibold text-xs flex flex-col items-center justify-center transition border-slate-200 text-slate-600 hover:bg-slate-50">
+                            <i class="fas fa-money-bill-wave text-base mb-1"></i> Dinheiro
+                        </button>
+                        <button type="button" id="btn-pay-debito" class="p-2.5 border rounded-lg font-semibold text-xs flex flex-col items-center justify-center transition border-slate-200 text-slate-600 hover:bg-slate-50">
+                            <i class="fas fa-credit-card text-base mb-1"></i> Débito
+                        </button>
+                        <button type="button" id="btn-pay-credito" class="p-2.5 border rounded-lg font-semibold text-xs flex flex-col items-center justify-center transition border-slate-200 text-slate-600 hover:bg-slate-50">
+                            <i class="fas fa-credit-card text-base mb-1"></i> Crédito
+                        </button>
+                    </div>
+
+                    <div id="pay-area-pix" class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-center">
+                        <p class="text-[11px] font-medium text-slate-600 mb-1.5">Escaneie o QR Code abaixo:</p>
+                        <div class="flex justify-center mb-2">
+                            <img id="pix-qrcode-img" src="" alt="QR Code PIX" class="w-28 h-28 border rounded bg-white p-1 shadow-sm">
+                        </div>
+                        <div class="flex gap-1">
+                            <input type="text" id="pix-key-input" readonly class="w-full text-[10px] font-mono p-1.5 border border-slate-300 rounded bg-white text-center select-all">
+                            <button type="button" id="btn-copy-pix" class="bg-slate-700 hover:bg-slate-800 text-white text-xs px-2.5 py-1 rounded transition">Copiar</button>
+                        </div>
+                    </div>
+
+                    <div id="pay-area-dinheiro" class="hidden bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+                        <div>
+                            <label for="cash-given" class="block text-[11px] font-semibold text-slate-600 mb-1">Valor Entregue pelo Cliente (R$):</label>
+                            <input type="number" id="cash-given" placeholder="0,00" step="0.01" class="w-full p-2 border border-slate-300 rounded font-bold text-sm bg-white text-slate-800">
+                        </div>
+                        <div class="flex justify-between text-xs font-bold pt-2 border-t border-slate-200 text-slate-800">
+                            <span>Troco:</span>
+                            <span id="cash-change" class="text-slate-700">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div id="pay-area-card" class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200 text-center py-6">
+                        <i class="fas fa-credit-card text-2xl text-slate-400 mb-1"></i>
+                        <p class="text-xs font-medium text-slate-600">Insira ou aproxime o cartão na maquininha.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-slate-100 rounded-b-xl flex justify-between items-center border-t border-slate-200">
+                <button type="button" id="btn-prompt-cancel" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded text-xs font-medium transition">
+                    <i class="fas fa-times-circle mr-1"></i> Cancelar (ESC)
+                </button>
+                <button type="button" id="btn-confirm-payment" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 rounded-lg font-bold text-xs shadow-sm transition">
+                    <i class="fas fa-check-circle mr-1"></i> Confirmar Venda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUCESSO E COMPROVANTE DE PAGAMENTO -->
+    <div id="success-modal" class="fixed inset-0 bg-slate-900 bg-opacity-60 hidden z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl shadow-lg max-w-md w-full p-5 text-center space-y-3 border border-slate-200">
+            <div class="flex items-center justify-center gap-2">
+                <div class="w-9 h-9 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-base">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="text-left">
+                    <h3 class="text-base font-bold text-slate-800 leading-tight">Venda Concluída!</h3>
+                    <p class="text-[11px] text-slate-500">Comprovante de pagamento gerado com sucesso.</p>
+                </div>
+            </div>
+
+            <!-- Pré-visualização do Comprovante na Tela -->
+            <div id="receipt-preview-box" class="bg-amber-50/40 border border-slate-300 rounded-lg p-3 text-left max-h-72 overflow-y-auto shadow-inner"></div>
+           
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <button type="button" id="btn-print-current-receipt" class="flex-1 bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fas fa-print"></i> Imprimir / Abrir Comprovante
+                </button>
+                <button type="button" id="btn-close-success-modal" class="sm:w-36 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 px-3 rounded-lg text-xs transition">
+                    Próxima Venda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CANCELAMENTO -->
+    <div id="cancel-modal" class="fixed inset-0 bg-slate-900 bg-opacity-60 hidden z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl shadow-lg max-w-sm w-full p-5 space-y-3 border border-slate-200">
+            <h3 class="text-sm font-bold text-rose-600 flex items-center gap-1.5">
+                <i class="fas fa-exclamation-triangle"></i> Cancelar Venda (Auditado)
+            </h3>
+            <p class="text-xs text-slate-600">Informe a justificativa detalhada (será registrada no painel do Administrador):</p>
+            <textarea id="cancel-reason" rows="2" placeholder="Motivo do cancelamento (mín. 5 caracteres)..." class="w-full border border-slate-300 rounded-lg p-2 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none"></textarea>
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" id="btn-close-cancel-modal" class="px-3 py-1.5 border rounded text-xs text-slate-600 hover:bg-slate-50">Voltar</button>
+                <button type="button" id="btn-confirm-cancellation" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded text-xs transition">Confirmar Cancelamento</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printable-receipt" class="hidden"></div>
+
+    <!-- ========================================== -->
+    <!-- SCRIPTS MODULARES DA APLICAÇÃO (JS PURO)   -->
+    <!-- ========================================== -->
+    <script src="src/config/app.config.js"></script>
+    <script src="src/core/utils.js"></script>
+    <script src="src/core/store.js"></script>
+    <script src="src/core/sheets.service.js"></script>
+    <script src="src/modules/receipt.js"></script>
+    <script src="src/modules/landing.js"></script>
+    <script src="src/modules/pos.js"></script>
+    <script src="src/modules/admin.js"></script>
+    <script src="src/modules/auth.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

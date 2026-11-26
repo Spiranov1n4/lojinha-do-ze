@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprovante de Pagamento</title>
+    <link rel="stylesheet" href="assets/css/receipt.css">
+</head>
+<body class="receipt-print-page">
+    <div class="receipt-print-sheet">
+        <div id="standalone-receipt-target"></div>
+        <div class="receipt-print-actions">
+            <button type="button" id="btn-standalone-print" class="receipt-print-btn">Imprimir Comprovante</button>
+            <button type="button" id="btn-standalone-close" class="receipt-close-btn">Fechar</button>
+        </div>
+    </div>
+
+    <script src="src/config/app.config.js"></script>
+    <script src="src/core/utils.js"></script>
+    <script src="src/core/store.js"></script>
+    <script src="src/modules/receipt.js"></script>
+</body>
+</html>

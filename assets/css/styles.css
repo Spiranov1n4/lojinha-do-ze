@@ -1,0 +1,57 @@
+/* ==========================================================================
+   ESTILOS GLOBAIS DA APLICAÇÃO (SOMENTE CSS PURO)
+   ========================================================================== */
+
+body {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.fade-in {
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* REGRAS DE IMPRESSÃO DIRETA DA PÁGINA PRINCIPAL */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #landing-screen,
+    #login-screen,
+    #app-screen,
+    #checkout-modal,
+    #success-modal,
+    #cancel-modal,
+    .no-print {
+        display: none !important;
+    }
+
+    #printable-receipt {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    #printable-receipt * {
+        visibility: visible !important;
+        color: #000000 !important;
+    }
+}

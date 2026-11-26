@@ -1,0 +1,175 @@
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS DO COMPROVANTE DE PAGAMENTO (SOMENTE CSS PURO)
+   ========================================================================== */
+
+.receipt-container {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    color: #000000;
+    line-height: 1.45;
+    width: 100%;
+}
+
+.receipt-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed #000000;
+    padding-bottom: 6px;
+}
+
+.receipt-status-banner {
+    text-align: center;
+    font-weight: bold;
+    border: 1px dashed #000000;
+    padding: 4px;
+    margin: 6px 0;
+}
+
+.receipt-meta {
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.receipt-meta-row {
+    margin-bottom: 2px;
+}
+
+.receipt-meta-label {
+    font-weight: bold;
+}
+
+.receipt-items-section {
+    border-top: 1px dashed #000000;
+    border-bottom: 1px dashed #000000;
+    padding: 6px 0;
+    margin: 6px 0;
+}
+
+.receipt-items-header {
+    font-weight: bold;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.receipt-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    gap: 8px;
+}
+
+.receipt-item-name {
+    text-align: left;
+}
+
+.receipt-item-price {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.receipt-totals-section {
+    margin: 6px 0;
+}
+
+.receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.receipt-grand-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 4px;
+    border-top: 1px solid #000000;
+    padding-top: 4px;
+}
+
+.receipt-cash-section {
+    border-top: 1px dashed #000000;
+    padding-top: 4px;
+    margin-top: 4px;
+    text-align: left;
+}
+
+.receipt-cash-bold {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.receipt-footer {
+    border-top: 1px dashed #000000;
+    margin-top: 8px;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 10px;
+}
+
+.receipt-footer-thanks {
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+/* PÁGINA DEDICADA DE IMPRESSÃO DO COMPROVANTE (comprovante.html) */
+.receipt-print-page {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.receipt-print-sheet {
+    width: 100%;
+    max-width: 310px;
+    background-color: #ffffff;
+    padding: 8px;
+}
+
+.receipt-print-actions {
+    margin-top: 16px;
+    text-align: center;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.receipt-print-btn {
+    background-color: #334155;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.receipt-close-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media print {
+    .receipt-print-actions {
+        display: none !important;
+    }
+
+    .receipt-print-page {
+        padding: 0 !important;
+    }
+}
